@@ -31,7 +31,7 @@ export function PriceBlock({ unitPrice, quantity, oldPrice }: PriceBlockProps) {
         </span>
         <span className="text-foreground-muted text-sm">تومان</span>
       </p>
-      <p className="text-foreground-muted mt-0.5 text-xs">شامل مالیات بر ارزش افزوده</p>
+      {/* <p className="text-foreground-muted mt-0.5 text-xs">شامل مالیات بر ارزش افزوده</p> */}
       {quantity > 1 ? (
         <p className="text-foreground mt-2 text-sm" aria-live="polite">
           جمع {toPersianDigits(quantity)} عدد:{' '}
