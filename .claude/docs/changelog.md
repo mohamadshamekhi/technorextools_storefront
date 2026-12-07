@@ -5,6 +5,15 @@
 
 ---
 
+## 2026-12-07 — Sitemap covers every product; Product JSON-LD price fixed
+
+- `catalog.api.ts`: `listAllProductSlugs()` — pages `GET storefront/catalog/products` 100 at a
+  time (API cap), ≤ 5 000 slugs. `sitemap.ts` uses it (was the newest 100 only).
+- `lib/json-ld.ts` `productSchema`: `price` is Toman, emitted ×10 as `IRR` (was Toman labelled IRR).
+- `products/[slug]/page.tsx`: offer price = cheapest buyable variant `effectivePrice` (was
+  `basePrice`); `inStock` ignores call-to-order variants (stock ≤ `CALL_TO_ORDER_MAX_QTY`);
+  passes the main gallery image.
+
 ## 2026-11-11 — PDP stock line matches card low-stock state
 
 - `card-variant.ts`: extracted `stockState(qty)` from `cardStock()` so the PDP can read the same

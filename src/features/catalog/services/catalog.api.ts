@@ -45,6 +45,18 @@ export function listProducts(
   });
 }
 
+/** Every live product slug for the sitemap — 100 per request (the API cap), at most 5 000. */
+export async function listAllProductSlugs(): Promise<string[]> {
+  const first = await listProducts({ sort: 'newest' }, { take: 100 });
+  const pages = Math.min(Math.ceil(first.total / 100), 50);
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(pages - 1, 0) }, (_, i) =>
+      listProducts({ sort: 'newest', page: i + 2 }, { take: 100 }).catch(() => null),
+    ),
+  );
+  return [first, ...rest].flatMap((r) => r?.items.map((p) => p.slug) ?? []);
+}
+
 export function getProduct(slug: string) {
   return apiClient.get(`${BASE}/products/${encodeURIComponent(slug)}`, productDetailSchema, {
     auth: false,

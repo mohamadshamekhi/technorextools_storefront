@@ -85,6 +85,7 @@ export function productSchema(input: {
   description: string;
   sku: string;
   brand: string;
+  /** Toman — emitted as IRR (× 10). */
   price: number;
   path: string;
   inStock: boolean;
@@ -101,7 +102,7 @@ export function productSchema(input: {
     image: absoluteUrl(input.image ?? siteConfig.ogImage, siteConfig.url),
     offers: {
       '@type': 'Offer',
-      price: input.price,
+      price: input.price * 10,
       priceCurrency: 'IRR',
       availability: input.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       url: absoluteUrl(input.path, siteConfig.url),
