@@ -5,6 +5,18 @@
 
 ---
 
+## 2026-12-08 — Public printable invoice / proforma page
+
+- New feature `features/invoices/`: `services/invoice.schemas.ts` (Zod for `GET storefront/invoices/:token`),
+  `services/invoice.api.ts` (`getPublicInvoice`, server-only, `no-store`, 404 → `null`),
+  `data/invoice-meta.ts`, `utils/invoice-format.ts` (Jalali date, blank-zero amounts),
+  components `InvoiceDocument` → `InvoiceHeader` / `InvoiceParties` (+ `MetaRow`) /
+  `InvoiceItemsTable` / `InvoiceSummary` / `InvoiceFooter`, client leaf `PrintButton`;
+  clip-path shapes + `@page A4` in `invoice-document.module.css`.
+- Route `app/invoice/[token]/page.tsx` — standalone (outside `(public)`, no store chrome), `noindex`;
+  `routes.invoice(token)`; `/invoice/` added to `robots.ts` disallow.
+- `globals.css` `@theme`: `--color-invoice-{brand,deep,accent,steel,paper}` (logo palette).
+
 ## 2026-12-07 — Sitemap covers every product; Product JSON-LD price fixed
 
 - `catalog.api.ts`: `listAllProductSlugs()` — pages `GET storefront/catalog/products` 100 at a
