@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 import { routes } from '@/config/routes';
 import { siteConfig } from '@/config/site';
 import { flattenCategories } from '@/features/catalog';
-import { getCategoryTree, listProducts } from '@/features/catalog/services/catalog.api';
+import { getCategoryTree, listAllProductSlugs } from '@/features/catalog/services/catalog.api';
 import { listSpareParts } from '@/features/spare-parts/services/spare-parts.api';
 import { listArticles } from '@/features/content/services/content.api';
 import { absoluteUrl } from '@/lib/utils';
@@ -14,9 +14,9 @@ type Entry = { path: string; priority: number; changeFrequency: 'weekly' | 'mont
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
-  const [tree, products, articles, spareParts] = await Promise.all([
+  const [tree, productSlugs, articles, spareParts] = await Promise.all([
     getCategoryTree().catch(() => []),
-    listProducts({ sort: 'newest' }, { take: 100 }).catch(() => null),
+    listAllProductSlugs().catch(() => []),
     listArticles({ take: 100 }).catch(() => null),
     listSpareParts({ take: 60 }).catch(() => null),
   ]);
@@ -35,8 +35,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
       changeFrequency: 'weekly',
     })),
-    ...(products?.items ?? []).map((product): Entry => ({
-      path: routes.product(product.slug),
+    ...productSlugs.map((slug): Entry => ({
+      path: routes.product(slug),
       priority: 0.8,
       changeFrequency: 'weekly',
     })),

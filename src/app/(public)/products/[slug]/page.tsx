@@ -9,6 +9,7 @@ import {
   listProducts,
 } from '@/features/catalog/services/catalog.api';
 import { buildExtras, buildSpecs, withDownloadHrefs } from '@/features/catalog/utils/pdp-extras';
+import { CALL_TO_ORDER_MAX_QTY } from '@/features/catalog/utils/card-variant';
 import { toDescriptionHtml } from '@/features/catalog/utils/description-html';
 import { listSpareParts } from '@/features/spare-parts/services/spare-parts.api';
 import { ApiError } from '@/lib/api-client';
@@ -67,6 +68,16 @@ export default async function ProductDetailPage({ params }: PageProps<ProductPar
   const specs = buildSpecs(product);
   const descriptionHtml = toDescriptionHtml(product.description);
 
+  // The price a shopper actually pays: cheapest buyable variant, else cheapest variant.
+  // stock ≤ CALL_TO_ORDER_MAX_QTY is «تماس بگیرید» — not purchasable online.
+  const inStockVariants = product.variants.filter(
+    (variant) => variant.stockQty > CALL_TO_ORDER_MAX_QTY,
+  );
+  const offerPrices = (inStockVariants.length ? inStockVariants : product.variants).map(
+    (variant) => variant.effectivePrice,
+  );
+  const mainImage = product.images.find((image) => image.isMain) ?? product.images[0];
+
   const structuredData = [
     breadcrumbSchema([
       { name: 'خانه', path: routes.home },
@@ -78,10 +89,10 @@ export default async function ProductDetailPage({ params }: PageProps<ProductPar
       description: product.shortDesc ?? product.description ?? product.title,
       sku: product.variants[0]?.sku ?? product.id,
       brand: product.brand?.title ?? 'تکنورکس',
-      price: product.basePrice,
+      price: offerPrices.length ? Math.min(...offerPrices) : product.basePrice,
+      image: mainImage?.url,
       path: routes.product(slug),
-      inStock:
-        product.variants.some((variant) => variant.stockQty > 0) || product.variants.length === 0,
+      inStock: inStockVariants.length > 0 || product.variants.length === 0,
       rating: comments.averageRating ?? 0,
       reviewCount: comments.total,
     }),
