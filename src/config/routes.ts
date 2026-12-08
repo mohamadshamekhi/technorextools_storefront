@@ -17,6 +17,7 @@ export const routes = {
   checkout: '/checkout',
   checkoutResult: '/checkout/result',
   orderTracking: '/order-tracking',
+  invoice: (token: string) => `/invoice/${token}`,
   repairRequest: '/repair-request',
   account: '/dashboard',
   blog: '/blog',

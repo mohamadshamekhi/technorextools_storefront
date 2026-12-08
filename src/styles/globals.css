@@ -8,6 +8,13 @@
    footer) built on the `ink` / `surface-inverse` tokens — never a dark
    theme (dark mode stays reserved for the dashboard). */
 @theme {
+  /* Printed invoice/proforma — Technorex logo palette (features/invoices only) */
+  --color-invoice-brand: #135a77;
+  --color-invoice-deep: #0d3f55;
+  --color-invoice-accent: #2aa5d3;
+  --color-invoice-steel: #7e7f7f;
+  --color-invoice-paper: #f2f3f5;
+
   /* Brand — electric cobalt */
   --color-brand-50: oklch(0.972 0.016 258);
   --color-brand-100: oklch(0.935 0.042 258);

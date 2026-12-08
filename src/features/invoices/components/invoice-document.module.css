@@ -1,0 +1,24 @@
+/* Shapes of the printed template that utilities can't express cleanly. */
+
+.sheet {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Title badge: dark plate with a slanted right edge over a cyan sliver. */
+.badgeAccent,
+.badgePlate {
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+}
+
+/* Footer contact bar: slanted left edge. */
+.contactBar {
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
