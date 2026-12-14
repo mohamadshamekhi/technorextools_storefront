@@ -14,7 +14,7 @@ function Contact({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   );
 }
 
-/** Thank-you line + slanted contact bar (seller mobile / Instagram / landline). */
+/** Thank-you line + slanted contact bar: mobile │ Instagram over landline. */
 export function InvoiceFooter({ seller }: { seller: InvoiceParty }) {
   return (
     <>
@@ -25,13 +25,24 @@ export function InvoiceFooter({ seller }: { seller: InvoiceParty }) {
           {seller.mobile && (
             <Contact icon={<Icon name="phone" className="size-4" />}>{seller.mobile}</Contact>
           )}
-          {seller.instagram && (
-            <Contact icon={<Icon name="instagram" className="size-4" />}>
-              {seller.instagram}
-            </Contact>
+          {seller.mobile && (seller.instagram || seller.phone) && (
+            <li aria-hidden className="h-[11mm] w-px bg-white/40" />
           )}
-          {seller.phone && (
-            <Contact icon={<Icon name="headset" className="size-4" />}>{seller.phone}</Contact>
+          {(seller.instagram || seller.phone) && (
+            <li>
+              <ul className="space-y-1.5">
+                {seller.instagram && (
+                  <Contact icon={<Icon name="instagram" className="size-4" />}>
+                    {seller.instagram}
+                  </Contact>
+                )}
+                {seller.phone && (
+                  <Contact icon={<Icon name="headset" className="size-4" />}>
+                    {seller.phone}
+                  </Contact>
+                )}
+              </ul>
+            </li>
           )}
         </ul>
         <div className="mb-[6mm] flex-1 px-[10mm] text-center">
