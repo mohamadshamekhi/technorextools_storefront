@@ -28,7 +28,7 @@ function SumRow({ label, value, total }: { label: string; value: number; total?:
   );
 }
 
-/** Notes box + totals (VAT always shown; shipping only when charged). */
+/** Notes box + totals (VAT only when taxPercent > 0; shipping only when charged). */
 export function InvoiceSummary({ invoice }: { invoice: PublicInvoice }) {
   return (
     <section className="flex items-start justify-between gap-5 px-[6mm] pt-[6mm]">
@@ -50,10 +50,12 @@ export function InvoiceSummary({ invoice }: { invoice: PublicInvoice }) {
           <SumRow label="جمع کل کالا:" value={invoice.subtotal} />
           <SumRow label="تخفیف:" value={invoice.discountAmount} />
           {invoice.shippingCost > 0 && <SumRow label="هزینه ارسال:" value={invoice.shippingCost} />}
-          <SumRow
-            label={`مالیات بر ارزش افزوده (${toPersianDigits(invoice.taxPercent)}٪):`}
-            value={invoice.taxAmount}
-          />
+          {invoice.taxPercent > 0 && (
+            <SumRow
+              label={`مالیات بر ارزش افزوده (${toPersianDigits(invoice.taxPercent)}٪):`}
+              value={invoice.taxAmount}
+            />
+          )}
           <SumRow label="مبلغ قابل پرداخت:" value={invoice.total} total />
         </tbody>
       </table>
